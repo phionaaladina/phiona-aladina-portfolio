@@ -42,7 +42,7 @@
   margin: 3rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-template-rows: auto auto auto; /* top labels | line | bottom labels */
 }
 
@@ -55,10 +55,11 @@
 }
 
 /* line segment colours — light blue → blue → orange */
-.tl-item:nth-child(1) { --c1: rgba(58, 131, 247, 0.3);  --c2: rgba(58, 131, 247, 0.55); }
-.tl-item:nth-child(2) { --c1: rgba(58, 131, 247, 0.55); --c2: rgba(58, 131, 247, 0.8); }
-.tl-item:nth-child(3) { --c1: rgba(58, 131, 247, 0.8);  --c2: #3A83F7; }
-.tl-item:nth-child(4) { --c1: #3A83F7;                  --c2: #F97316; }
+.tl-item:nth-child(1) { --c1: rgba(58, 131, 247, 0.25); --c2: rgba(58, 131, 247, 0.45); }
+.tl-item:nth-child(2) { --c1: rgba(58, 131, 247, 0.45); --c2: rgba(58, 131, 247, 0.65); }
+.tl-item:nth-child(3) { --c1: rgba(58, 131, 247, 0.65); --c2: rgba(58, 131, 247, 0.85); }
+.tl-item:nth-child(4) { --c1: rgba(58, 131, 247, 0.85); --c2: #3A83F7; }
+.tl-item:nth-child(5) { --c1: #3A83F7;                  --c2: #F97316; }
 
 /* node row */
 .tl-node {
@@ -531,3 +532,22 @@ html.a11y-no-motion .tl-stem {
   opacity: 1 !important;
   transform: none !important;
 }
+
+
+/* ── Journey intro line under the heading ── */
+.about-intro {
+  margin: 0.85rem 0 0;
+  max-width: 560px;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.about-mission .about-cta-ghost { margin-top: 0.5rem; }
+
+/* five steps on a narrow desktop/tablet: tighten the labels */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .tl-text { font-size: 0.88rem; padding: 0 0.35rem; }
+}
+
+.about-mission--compact { margin-top: 3.5rem; }

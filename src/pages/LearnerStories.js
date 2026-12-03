@@ -10,7 +10,7 @@ const LearnerStories = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     const previousTitle = document.title;
-    document.title = "Learner Stories | Fiona A. Aladina";
+    document.title = "Learner Stories | Phiona Aladina";
     return () => {
       document.title = previousTitle;
     };

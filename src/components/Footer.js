@@ -1,10 +1,11 @@
 import React from "react";
 import { Container } from "react-bootstrap";
 import { Linkedin, Github, Instagram, Youtube } from "lucide-react";
+import NewsletterSignup from "./NewsletterSignup";
 import "../styles/Footer.css";
 
 const links = [
-  { id: "about", label: "About" },
+  { id: "about", label: "My Journey" },
   { id: "skills", label: "What I Do" },
   { id: "impact", label: "Impact" },
   { id: "projects", label: "Projects" },
@@ -34,12 +35,16 @@ const scrollToSection = (event, id) => {
 const Footer = () => (
   <footer className="ft">
     <Container>
+      <NewsletterSignup />
       <div className="ft-top">
         <div className="ft-brand">
           <a href="#home" onClick={(e) => scrollToSection(e, "home")} className="ft-logo">
             Aladina
           </a>
           <p className="ft-tagline">Where we begin need not determine where we end up.</p>
+          <p className="ft-tagline ft-tagline--small">
+            Software Developer &amp; Tech Educator · Tech. Life. Growth.
+          </p>
         </div>
 
         <nav className="ft-nav" aria-label="Footer">

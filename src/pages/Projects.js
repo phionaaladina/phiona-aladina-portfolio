@@ -26,6 +26,18 @@ const projects = [
     github: null,
     live: "https://miyainitiative.com/"
   }
+  // Aventra: uncomment and fill in once the live link and screenshot are ready.
+  // Add the screenshot to /public (e.g. /aventra.png).
+  // {
+  //   id: "aventra",
+  //   title: "Aventra",
+  //   category: "Web Platform",
+  //   description: "One sentence: the problem it solves and for whom.",
+  //   image: "/aventra.png",
+  //   tech: ["Next.js", "TailwindCSS"],
+  //   github: null,
+  //   live: "https://..."
+  // }
 ];
 
 const Projects = () => (

@@ -53,7 +53,11 @@ const Contact = () => {
       <Container>
         <ScrollReveal animation="fade-up" once>
           <div className="ct-head">
-            <h2 className="ct-heading section-accent">Let’s <span>Connect</span></h2>
+            <p className="ct-eyebrow">Have an idea?</p>
+            <h2 className="ct-heading section-accent">Let’s create something <span>meaningful</span>.</h2>
+            <p className="ct-intro">
+              Projects, training partnerships, talks or collaborations. I’d love to hear about it.
+            </p>
           </div>
         </ScrollReveal>
 

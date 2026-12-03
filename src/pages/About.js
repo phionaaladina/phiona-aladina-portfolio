@@ -2,11 +2,11 @@ import React from "react";
 import { Container } from "react-bootstrap";
 import ScrollReveal from "../components/ScrollReveal";
 import {
-  ArrowRight,
-  ArrowUpRight,
+  ArrowDown,
   Stethoscope,
   HeartHandshake,
   Laptop,
+  Users,
   Rocket,
 } from "lucide-react";
 import "../styles/About.css";
@@ -23,22 +23,27 @@ const journey = [
   {
     icon: Stethoscope,
     title: "The Dream",
-    text: "Aspiring doctor growing up. Dropped out of medical school due to financial challenges. My parents left.",
+    text: "I dreamed of becoming a doctor. Financial challenges cut my medical studies short.",
   },
   {
     icon: HeartHandshake,
     title: "The Hustle",
-    text: "Cleaner · Beautician · Nanny. Supporting myself and four siblings. Overwhelmed, depressed, suicidal.",
+    text: "Cleaner, beautician, nanny, while supporting myself and my four siblings.",
   },
   {
     icon: Laptop,
-    title: "The Turning Point",
-    text: "Discovered technology, became a digital skills trainer and studied Computer Science on scholarship. Went through counselling.",
+    title: "The Discovery",
+    text: "Technology opened a new door. I started training others and studied Computer Science on scholarship.",
+  },
+  {
+    icon: Users,
+    title: "The Growth",
+    text: "Training young women, designing learning programmes and leading makerspace initiatives.",
   },
   {
     icon: Rocket,
-    title: "Today",
-    text: "Passionate tech trainer · Software developer · Mentor. 1,000+ young people trained and optimistic about the future.",
+    title: "The Now",
+    text: "Building software, teaching technology and helping young people find their own possibilities.",
   },
 ];
 
@@ -46,9 +51,13 @@ const About = () => (
   <section className="about-section" aria-labelledby="about-heading">
     <Container>
       <ScrollReveal animation="fade-up" once>
+        <p className="about-eyebrow">My journey</p>
         <h2 id="about-heading" className="about-heading section-accent">
-          About <span className="about-name">Me</span>
+          Not a straight line. <span className="about-name">Still a beautiful journey.</span>
         </h2>
+        <p className="about-intro">
+          Every chapter taught me something. Every turn opened a different door.
+        </p>
       </ScrollReveal>
 
       {/* ── Horizontal timeline (vertical on mobile) ── */}
@@ -84,34 +93,16 @@ const About = () => (
         ))}
       </ol>
 
-      {/* ── Mission statement ─────────────────────── */}
+      {/* ── Bridge to What I Do (signature line now sits under the hero) ── */}
       <ScrollReveal animation="fade-up" once>
-        <div className="about-mission">
-          <p className="about-mission-text">
-            Where we begin <span className="about-mission-script">need not determine</span>{" "}
-            where we end up.
-          </p>
-          <p className="about-mission-sub">
-            I bridge digital gaps, equip people with practical skills and create opportunities
-            for them to realise their potential.
-          </p>
-          <div className="about-cta-row">
-            <a
-              href="#contact"
-              onClick={(e) => scrollToSection(e, "contact")}
-              className="about-cta-btn"
-            >
-              Let's Work Together <ArrowRight size={16} />
-            </a>
-            <a
-              href={process.env.PUBLIC_URL + "/aladina_resume.pdf"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="about-cta-ghost"
-            >
-              My Resume <ArrowUpRight size={15} />
-            </a>
-          </div>
+        <div className="about-mission about-mission--compact">
+          <a
+            href="#skills"
+            onClick={(e) => scrollToSection(e, "skills")}
+            className="about-cta-ghost"
+          >
+            Where it brought me <ArrowDown size={15} />
+          </a>
         </div>
       </ScrollReveal>
     </Container>

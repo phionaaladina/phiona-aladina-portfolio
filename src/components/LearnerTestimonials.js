@@ -355,7 +355,7 @@ const LearnerTestimonials = () => (
       <ScrollReveal animation="fade-up" once>
         <header className="lt-header">
           <h2 id="lt-heading" className="lt-heading section-accent">
-            Learner <span>Stories</span>
+            People I've <span>worked with</span>
           </h2>
         </header>
       </ScrollReveal>

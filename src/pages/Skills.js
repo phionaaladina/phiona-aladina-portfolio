@@ -1,33 +1,36 @@
 import React from "react";
 import { Container } from "react-bootstrap";
-import { ArrowRight, GraduationCap, Code2, Mic } from "lucide-react";
+import { ArrowRight, GraduationCap, Code2, Sparkles } from "lucide-react";
 import ScrollReveal from "../components/ScrollReveal";
 import "../styles/Skills.css";
 
 const skillsPillars = [
   {
-    id: "training",
-    icon: GraduationCap,
-    title: "Digital Skills Training",
-    accent: "orange",
-    description: "Hands-on training in practical digital skills, from everyday tools to workplace software, giving learners the confidence to thrive in a digital world.",
-    cta: { label: "Partner on training", target: "contact" }
-  },
-  {
-    id: "engineering",
+    id: "build",
+    kicker: "I build",
     icon: Code2,
     title: "Software Development",
     accent: "blue",
-    description: "Building digital products that solve real problems, taking ideas from concept to working solutions that are practical, reliable and easy to use.",
+    description: "Websites, web apps and digital products that solve real problems.",
     cta: { label: "See my projects", target: "projects" }
   },
   {
-    id: "speaking",
-    icon: Mic,
-    title: "Workshops & Mentorship",
+    id: "teach",
+    kicker: "I teach",
+    icon: GraduationCap,
+    title: "Tech Education",
     accent: "orange",
-    description: "Workshops, speaking engagements and mentorship that share lived experience and practical insight to help people build confidence and grow.",
-    cta: { label: "Book a workshop or talk", target: "contact" }
+    description: "Practical training in digital skills, coding and AI tools.",
+    cta: { label: "Partner on training", target: "contact" }
+  },
+  {
+    id: "empower",
+    kicker: "I empower",
+    icon: Sparkles,
+    title: "Mentorship & Innovation",
+    accent: "gray",
+    description: "Mentorship, workshops and makerspace experiences for young people.",
+    cta: { label: "Let's collaborate", target: "contact" }
   }
 ];
 
@@ -47,6 +50,7 @@ const Skills = () => (
           <div className="skills-hero-content">
             <div className="editorial-masthead skills-editorial-masthead">
               <div className="masthead-main-text">
+                <p className="wid-eyebrow">Where my journey brought me</p>
                 <h2 className="masthead-title wid-heading section-accent">What I <span>Do</span></h2>
               </div>
             </div>
@@ -58,10 +62,11 @@ const Skills = () => (
     <section className="skills-pillars-clean">
       <Container>
         <div className="wid-grid">
-          {skillsPillars.map(({ id, icon: Icon, title, accent, description, cta }, index) => (
+          {skillsPillars.map(({ id, kicker, icon: Icon, title, accent, description, cta }, index) => (
             <ScrollReveal key={id} delay={index * 100} once className="wid-cell">
               <article className={`wid-item wid-${accent}`}>
                 <span className="wid-icon" aria-hidden="true"><Icon size={34} strokeWidth={1.75} /></span>
+                <span className="wid-kicker">{kicker}</span>
                 <h3 className="wid-title">{title}</h3>
                 <p className="wid-text">{description}</p>
                 <a

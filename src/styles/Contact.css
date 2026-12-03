@@ -311,3 +311,21 @@
   .ct-submit,
   .ct-social { transition: none; }
 }
+
+.ct-eyebrow {
+  margin: 0 0 0.4rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.ct-intro {
+  margin: 0.85rem auto 0;
+  max-width: 520px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}

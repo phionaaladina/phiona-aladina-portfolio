@@ -3,7 +3,7 @@ import "../styles/WhatsAppButton.css";
 
 const WhatsAppButton = () => {
   const phoneNumber = "256773874765";
-  const message = "Hi Fiona! I found your portfolio and would like to connect.";
+  const message = "Hi Phiona! I found your portfolio and would like to connect.";
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (

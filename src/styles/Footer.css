@@ -133,3 +133,9 @@
   .ft-socials a { transition: none; }
   .ft-socials a:hover { transform: none; }
 }
+
+.ft-tagline--small {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+}

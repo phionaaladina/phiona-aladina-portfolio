@@ -16,7 +16,7 @@ const ImpactGallery = () => (
   <section className="gal-section" aria-labelledby="gallery-heading">
     <Container>
       <ScrollReveal once>
-        <h2 id="gallery-heading" className="gal-heading section-accent">Impact <span>in Action</span></h2>
+        <h2 id="gallery-heading" className="gal-heading section-accent">In the <span>classroom</span></h2>
       </ScrollReveal>
       <div className="gal-grid">
         {impactImages.map((image, index) => (

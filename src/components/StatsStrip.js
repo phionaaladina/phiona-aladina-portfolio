@@ -4,8 +4,8 @@ import "../styles/StatsStrip.css";
 
 const stats = [
   { value: 1000, suffix: "+", label: "Learners trained" },
-  { value: 6, suffix: "+", label: "Years in tech" },
-  { value: 5, suffix: "+", label: "Solutions built" },
+  { value: 6, suffix: "+", label: "Years in tech education" },
+  { value: 80, suffix: "%", label: "Positive reported outcomes*" },
 ];
 
 const DURATION = 2000; // ms
@@ -73,6 +73,7 @@ const StatsStrip = () => {
   return (
     <div className="stats-strip" aria-label="Impact at a glance" ref={ref}>
       <Container>
+        <h2 className="stats-strip-heading">The work <span>speaks.</span></h2>
         <ul className="stats-strip-list">
           {stats.map(({ value, suffix, label }) => (
             <li className="stats-strip-item" key={label}>
@@ -83,6 +84,10 @@ const StatsStrip = () => {
             </li>
           ))}
         </ul>
+        <p className="stats-strip-note">
+          *Of the 800+ women trained at Women in Technology Uganda: jobs, new ventures or
+          improved businesses.
+        </p>
       </Container>
     </div>
   );

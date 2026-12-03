@@ -29,7 +29,7 @@ const MyStory = () => {
               <div className="mystory-img-wrapper">
                 <img
                   src={process.env.PUBLIC_URL + "/fiona.png"}
-                  alt="Fiona A. Aladina"
+                  alt="Phiona Aladina"
                   className="mystory-main-img"
                 />
                 <div className="img-backdrop"></div>
@@ -38,8 +38,8 @@ const MyStory = () => {
               <div className="floating-stat-card">
                 <div className="stat-icon"><Heart size={20} /></div>
                 <div className="stat-text">
-                  <strong>500+</strong>
-                  <span>Impacted Lives</span>
+                  <strong>1,000+</strong>
+                  <span>Learners Trained</span>
                 </div>
               </div>
             </div>
@@ -60,7 +60,7 @@ const MyStory = () => {
                 <div className="snippet-icon"><Award size={24} /></div>
                 <h3>Empowering Communities</h3>
                 <p>
-                  Over the years, I've had the privilege of training hundreds of young women and youth in ICT, digital literacy, and entrepreneurship. My mission is to dismantle barriers and provide the tools necessary for others to rise above their circumstances.
+                  Over the years, I've had the privilege of training 1,000+ young people in ICT, digital literacy, and entrepreneurship. My mission is to dismantle barriers and provide the tools necessary for others to rise above their circumstances.
                 </p>
               </div>
 

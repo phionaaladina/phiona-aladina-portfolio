@@ -1415,3 +1415,36 @@
     transition: none;
   }
 }
+
+/* ── What I Do: playful kicker labels + gray card ── */
+.wid-eyebrow {
+  margin: 0 0 0.4rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.wid-kicker {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wid-blue   .wid-kicker { background: var(--primary-accent-light);   color: var(--primary); }
+.wid-orange .wid-kicker { background: var(--secondary-accent-light); color: #c2410c; }
+.wid-gray   .wid-kicker { background: var(--tertiary-accent-light);  color: var(--tertiary); }
+
+.wid-gray .wid-icon { background: var(--tertiary); }
+.wid-gray.wid-item  { border-top-color: var(--tertiary); }
+.wid-gray .wid-link { color: var(--tertiary) !important; }
+
+.wid-title { white-space: normal; }

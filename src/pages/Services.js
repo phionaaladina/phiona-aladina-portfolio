@@ -91,7 +91,7 @@ const Services = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="services-resume-link"
-              download="Fiona_Aladina_Resume.pdf"
+              download="Phiona_Aladina_Resume.pdf"
             >
               <Download size={15} /> Download Resume (PDF)
             </a>
@@ -133,7 +133,7 @@ const Services = () => {
           <div className="footer-card-premium">
             <div className="cta-content-wrapper">
               <Sparkles size={32} className="cta-icon" />
-              <h3>Looking for an engineer and tech enabler?</h3>
+              <h3>Looking for a software developer and tech educator?</h3>
               <p>Let’s build something useful, accessible, and high-impact together.</p>
               <div className="d-flex justify-content-center gap-3 flex-wrap">
                 <Link to="/contact" className="btn-services-cta">
@@ -144,7 +144,7 @@ const Services = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-services-cta-secondary"
-                  download="Fiona_Aladina_Resume.pdf"
+                  download="Phiona_Aladina_Resume.pdf"
                 >
                   <Download size={17} /> Download Resume
                 </a>

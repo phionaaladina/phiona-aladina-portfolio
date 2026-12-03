@@ -14,7 +14,6 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import ScrollToTop from "./components/ScrollToTop";
 import StatsStrip from "./components/StatsStrip";
 import AccessibilityWidget from "./components/AccessibilityWidget";
-import LearnerWordCloud from "./components/LearnerWordCloud";
 import LearnerTestimonials from "./components/LearnerTestimonials";
 import ImpactGallery from "./components/ImpactGallery";
 
@@ -54,8 +53,6 @@ const PortfolioPage = () => {
         <Home />
       </section>
 
-      <StatsStrip />
-
       <section id="about" className="portfolio-section">
         <About />
       </section>
@@ -64,15 +61,18 @@ const PortfolioPage = () => {
         <Skills />
       </section>
 
-      {/* Impact: word cloud, learner stories, then the photo gallery */}
+      {/* Impact: the numbers, then photos from the work */}
       <section id="impact" className="portfolio-section">
-        <LearnerWordCloud />
-        <LearnerTestimonials />
+        <StatsStrip />
         <ImpactGallery />
       </section>
 
       <section id="projects" className="portfolio-section">
         <Projects />
+      </section>
+
+      <section id="stories" className="portfolio-section">
+        <LearnerTestimonials />
       </section>
 
       <section id="contact" className="portfolio-section">

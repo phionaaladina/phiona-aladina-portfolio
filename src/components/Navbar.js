@@ -1,10 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Navbar, Nav, Container } from "react-bootstrap";
+import { Linkedin, Instagram, Youtube } from "lucide-react";
 import "../styles/Navbar.css";
 
+const navSocials = [
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/phionaaladina" },
+  { icon: Instagram, label: "Instagram", href: "https://instagram.com/Its_Aladina" },
+  { icon: Youtube, label: "YouTube", href: "https://www.youtube.com/channel/UCAzqZP6oRDRgInhLlQH3gog" },
+];
+
 const navItems = [
-  { id: "about", label: "About" },
+  { id: "about", label: "My Journey" },
   { id: "skills", label: "What I Do" },
   { id: "impact", label: "Impact" },
   { id: "projects", label: "Projects" },
@@ -105,7 +112,7 @@ const CustomNavbar = () => {
         <Navbar.Brand 
           href="#home" 
           onClick={(e) => handleNavClick(e, "home")}
-          aria-label="Fiona A. Aladina, home"
+          aria-label="Phiona Aladina, home"
         >
           <span className="brand-name">Aladina</span>
         </Navbar.Brand>
@@ -116,8 +123,23 @@ const CustomNavbar = () => {
               const isActive = activeSection === item.id;
               if (item.href) {
                 return (
+                  <React.Fragment key={item.id}>
+                  <div className="nav-socials">
+                    {navSocials.map(({ icon: Icon, label, href }) => (
+                      <a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
+                        className="nav-social-link"
+                        onClick={closeNav}
+                      >
+                        <Icon size={17} />
+                      </a>
+                    ))}
+                  </div>
                   <Nav.Link
-                    key={item.id}
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -126,6 +148,7 @@ const CustomNavbar = () => {
                   >
                     {item.label}
                   </Nav.Link>
+                  </React.Fragment>
                 );
               }
               if (item.isButton) {
