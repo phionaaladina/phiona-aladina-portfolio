@@ -58,9 +58,9 @@
 .custom-navbar .nav-link {
   font-family: var(--font-body); /* DM Sans */
   color: var(--text-muted) !important;
-  font-weight: 600;
-  font-size: 0.9rem;
-  padding: 0.2rem 1.05rem !important;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.2rem 1.15rem !important;
   transition: var(--transition-fast);
   position: relative;
   display: flex;
@@ -128,36 +128,4 @@
 
 .navbar-toggler:focus {
   box-shadow: none !important;
-}
-
-/* ── Header social links (LinkedIn, Instagram) ── */
-.nav-socials {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-left: 0.75rem;
-}
-
-.nav-social-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: var(--text-muted);
-  transition: var(--transition-fast);
-}
-
-.nav-social-link:hover,
-.nav-social-link:focus-visible {
-  color: var(--primary-accent);
-  background: var(--primary-accent-light);
-}
-
-@media (max-width: 991px) {
-  .nav-socials {
-    margin: 0.5rem 0 0;
-    gap: 0.5rem;
-  }
 }
