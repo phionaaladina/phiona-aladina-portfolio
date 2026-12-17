@@ -1,160 +1,96 @@
-import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
-import { Navbar, Nav, Container } from "react-bootstrap";
-import "../styles/Navbar.css";
+import React, { useEffect, useState } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { nav, site } from "../content";
+import { goTo, SECTION_IDS } from "../utils/scroll";
 
-const navItems = [
-  { id: "projects", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "impact", label: "Impact" },
-  { id: "contact", label: "Contact" },
-  { id: "resume", label: "Resume", href: process.env.PUBLIC_URL + "/aladina_resume.pdf", isButton: true }
-];
+// Which nav item a section belongs to (the teaching section counts as Experience)
+const NAV_FOR = { home: null, work: "work", skills: "skills", about: "about", experience: "experience", impact: "experience", contact: "contact" };
 
-const CustomNavbar = () => {
-  const location = useLocation();
-  const [expanded, setExpanded] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(null);
   const [scrolled, setScrolled] = useState(false);
 
-  const closeNav = () => setExpanded(false);
-
-  // Add a subtle shadow + frosted background once the page scrolls
+  // Scroll spy: the active section is the last one whose top has passed
+  // a line just below the header.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // ScrollSpy: track which section is currently in view as user scrolls
-  useEffect(() => {
-    const sectionIds = ["home", "about", "skills", "impact", "projects", "contact"];
-
-    const handleScroll = () => {
-      // Separate pages (e.g. Learner Stories) have no sections to track
-      if (!document.getElementById("home")) {
-        setActiveSection(null);
-        return;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) return setActive("contact");
+      const line = window.innerHeight * 0.3;
+      let current = "home";
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
       }
-
-      // If user has scrolled almost to the very bottom, activate contact
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
-        setActiveSection("contact");
-        return;
-      }
-
-      const scrollPos = window.scrollY + 140; // optical offset below navbar
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sectionIds[i]);
-        if (section) {
-          const top = section.offsetTop;
-          if (scrollPos >= top) {
-            setActiveSection(sectionIds[i]);
-            break;
-          }
-        }
-      }
+      setActive(NAV_FOR[current]);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Initial check
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
-  // Update active state and scroll if URL hash or pathname changes
+  // Close the mobile menu with Escape, and when resizing to desktop
   useEffect(() => {
-    const hash = window.location.hash.replace("#", "");
-    const path = location.pathname.replace("/", "");
-    const target = hash || path;
-    if (!document.getElementById("home")) {
-      setActiveSection(null);
-      return;
-    }
-    if (target &&["home", "about", "skills", "impact", "projects", "contact"].includes(target)) {
-      setActiveSection(target);
-    }
-  }, [location]);
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const mq = window.matchMedia("(min-width: 900px)");
+    const onMq = () => mq.matches && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [open]);
 
-  const handleNavClick = (e, id) => {
-    e.preventDefault();
-    closeNav();
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-      });
-      window.history.replaceState(null, "", `#${id}`);
-      setActiveSection(id);
-    } else {
-      window.location.href = `/#${id}`;
-    }
-  };
+  const close = () => setOpen(false);
 
   return (
-    <Navbar 
-      className={`custom-navbar ${scrolled ? "is-scrolled" : ""}`}
-      expand="lg" 
-      sticky="top"
-      expanded={expanded}
-      onToggle={setExpanded}
-    >
-      <Container>
-        <Navbar.Brand 
-          href="#home" 
-          onClick={(e) => handleNavClick(e, "home")}
-          aria-label="Phiona Aladina, home"
+    <header className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <div className="wrap nav-inner">
+        <a href="#home" className="nav-brand" onClick={goTo("home", close)} aria-label={`${site.name}, back to top`}>
+          {site.brand}<span className="nav-brand-dot" aria-hidden="true">.</span>
+        </a>
+
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="nav-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
         >
-          <span className="brand-name">Aladina</span>
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="navbar-nav" />
-        <Navbar.Collapse id="navbar-nav">
-          <Nav className="ms-auto align-items-lg-center">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-              if (item.href) {
-                return (
-                  <Nav.Link
-                    key={item.id}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={closeNav}
-                    className={item.isButton ? "nav-contact-button" : undefined}
-                  >
-                    {item.label}
-                  </Nav.Link>
-                );
-              }
-              if (item.isButton) {
-                return (
-                  <Nav.Link
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => handleNavClick(e, item.id)}
-                    className={`nav-contact-button ${isActive ? "active" : ""}`}
-                  >
-                    {item.label}
-                  </Nav.Link>
-                );
-              }
-              return (
-                <Nav.Link
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  active={isActive}
+          {open ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
+        </button>
+
+        <nav id="nav-menu" className="nav-menu" aria-label="Main">
+          <ul className="nav-list">
+            {nav.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className={`nav-link${active === id ? " is-active" : ""}`}
+                  aria-current={active === id ? "true" : undefined}
+                  onClick={goTo(id, close)}
                 >
-                  {item.label}
-                </Nav.Link>
-              );
-            })}
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={site.resume} className="btn btn--primary btn--sm nav-resume" target="_blank" rel="noopener noreferrer" onClick={close}>
+            Resume <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </nav>
+      </div>
+    </header>
   );
 };
 
-export default CustomNavbar;
+export default Navbar;

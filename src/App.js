@@ -1,119 +1,60 @@
 import React, { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 
-// Standard Styling
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap-icons/font/bootstrap-icons.css';
-import './index.css';
-import './App.css';
+import "./index.css";
+import "./styles/site.css";
 
-// Components
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
+import ScrollProgress from "./components/ScrollProgress";
 import ScrollToTop from "./components/ScrollToTop";
-import StatsStrip from "./components/StatsStrip";
 import AccessibilityWidget from "./components/AccessibilityWidget";
-import LearnerTestimonials from "./components/LearnerTestimonials";
-import ImpactGallery from "./components/ImpactGallery";
 
-// Sections
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Skills from "./pages/Skills";
-import Projects from "./pages/Projects";
-import Contact from "./pages/Contact";
-import LearnerStories from "./pages/LearnerStories";
+import Hero from "./sections/Hero";
+import About from "./sections/About";
+import Experience from "./sections/Experience";
+import Work from "./sections/Work";
+import Skills from "./sections/Skills";
+import Impact from "./sections/Impact";
+import Contact from "./sections/Contact";
 
-const PortfolioPage = () => {
-  const location = useLocation();
+import { scrollToId, SECTION_IDS } from "./utils/scroll";
 
+// Old multi-page URLs (/about, /projects …) now land on the matching section
+const LEGACY_PATHS = { projects: "work", services: "skills", "learner-stories": "impact" };
+
+function App() {
   useEffect(() => {
-    // Check if user loaded the site with a hash or path
-    const hash = window.location.hash.replace("#", "");
-    const path = location.pathname.replace("/", "");
-    const target = hash || (path && path !== "" ? path : null);
-
-    if (target && ["home", "about", "skills", "impact", "projects", "contact"].includes(target)) {
-      const timer = setTimeout(() => {
-        const el = document.getElementById(target);
-        if (el) {
-          el.scrollIntoView({
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-          });
-        }
-      }, 150);
-      return () => clearTimeout(timer);
+    const hash = window.location.hash.slice(1);
+    const path = window.location.pathname.replace(/^\/|\/$/g, "");
+    const target = SECTION_IDS.includes(hash) ? hash : LEGACY_PATHS[path] || (SECTION_IDS.includes(path) ? path : null);
+    if (path) window.history.replaceState(null, "", `/${target ? `#${target}` : ""}`);
+    if (target && target !== "home") {
+      const t = setTimeout(() => scrollToId(target, { instant: true }), 120);
+      return () => clearTimeout(t);
     }
-  }, [location]);
+    return undefined;
+  }, []);
 
   return (
-    <div className="portfolio-continuous-flow">
-      <section id="home" className="portfolio-section">
-        <Home />
-      </section>
-
-      <section id="about" className="portfolio-section">
-        <About />
-      </section>
-
-      <section id="skills" className="portfolio-section">
-        <Skills />
-      </section>
-
-      {/* Impact: the numbers, then photos from the work */}
-      <section id="impact" className="portfolio-section">
-        <StatsStrip />
-        <ImpactGallery />
-      </section>
-
-      <section id="projects" className="portfolio-section">
-        <Projects />
-      </section>
-
-      <section id="stories" className="portfolio-section">
-        <LearnerTestimonials />
-      </section>
-
-      <section id="contact" className="portfolio-section">
-        <Contact />
-      </section>
-    </div>
-  );
-};
-
-const AppContent = () => {
-  return (
-    <div className="d-flex flex-column min-vh-100">
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <ScrollProgress />
       <Navbar />
-
-      <main className="flex-grow-1">
-        <Routes>
-          <Route path="/" element={<PortfolioPage />} />
-          <Route path="/about" element={<PortfolioPage />} />
-          <Route path="/skills" element={<PortfolioPage />} />
-          <Route path="/impact" element={<PortfolioPage />} />
-          <Route path="/learner-stories" element={<LearnerStories />} />
-          <Route path="/projects" element={<PortfolioPage />} />
-          <Route path="/contact" element={<PortfolioPage />} />
-          <Route path="/services" element={<PortfolioPage />} />
-          <Route path="*" element={<PortfolioPage />} />
-        </Routes>
+      <main id="main">
+        <Hero />
+        <About />
+        <Work />
+        <Skills />
+        <Experience />
+        <Impact />
+        <Contact />
       </main>
-
       <Footer />
       <WhatsAppButton />
       <ScrollToTop />
       <AccessibilityWidget />
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <Router>
-      <AppContent />
-    </Router>
+    </>
   );
 }
 

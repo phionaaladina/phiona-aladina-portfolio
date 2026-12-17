@@ -1,60 +1,48 @@
-/* Global Design Tokens — Clean Modern Brand Palette */
+/* Design tokens: Phiona Aladina brand (bold blue + orange) */
 :root {
-  /* Brand Colors: Blue #3A83F7 → Orange #F97316 → Gray #52525B + White #ffffff */
-  --primary: #3A83F7;
-  --secondary: #F97316;
-  --tertiary: #52525B;
-  --white: #ffffff;
+  --blue: #3A83F7;          /* brand blue */
+  --blue-deep: #2563EB;     /* deeper blue: buttons, small blue text (AA contrast) */
+  --blue-tint: #EEF4FF;
+  --orange: #F97316;        /* brand orange */
+  --orange-deep: #EA580C;
+  --orange-tint: #FFF3EA;
+  --ink: #3F3F46;           /* headings (brand gray, never black) */
+  --text: #52525B;          /* body text */
+  --muted: #71717A;
+  --gray-tint: #F4F4F5;
+  --white: #FFFFFF;
+  --line: rgba(63, 63, 70, 0.12);
 
-  /* Accent Definitions */
-  --primary-accent: #3A83F7; 
+  --grad-blue: linear-gradient(135deg, #3A83F7 0%, #2563EB 100%);
+  --grad-orange: linear-gradient(135deg, #FB923C 0%, #F97316 55%, #EA580C 100%);
+
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --wrap: 1100px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(3.5rem, 7vw, 6rem);
+  --nav-h: 72px;
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --shadow-sm: 0 2px 10px rgba(63, 63, 70, 0.06);
+  --shadow-md: 0 18px 40px -18px rgba(37, 99, 235, 0.35);
+  --shadow-orange: 0 18px 40px -18px rgba(234, 88, 12, 0.45);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Names used by the accessibility widget */
+  --primary: var(--blue);
+  --secondary: var(--orange);
+  --tertiary: var(--text);
+  --text-main: var(--ink);
+  --text-muted: var(--text);
+  --slate-dark: var(--ink);
+  --bg-main: var(--white);
+  --bg-subtle: var(--gray-tint);
+  --slate-100: var(--gray-tint);
+  --border-light: var(--line);
   --primary-accent-light: rgba(58, 131, 247, 0.08);
-  --primary-accent-gradient: linear-gradient(135deg, #3A83F7 0%, #2563eb 100%);
-  
-  --secondary-accent: #F97316;
-  --secondary-accent-light: rgba(249, 115, 22, 0.1);
-  --secondary-accent-gradient: linear-gradient(135deg, #F97316 0%, #ea580c 100%);
-  
-  --tertiary-accent: #52525B;
-  --tertiary-accent-light: rgba(82, 82, 91, 0.08);
-  --tertiary-accent-gradient: linear-gradient(135deg, #52525B 0%, #3f3f46 100%);
-
-  /* Section tints — alternate these to separate sections */
-  --bg-tint-blue: #f2f7ff;   /* very soft brand blue */
-  --bg-tint-warm: #fff7ef;   /* very soft brand orange */
-
-  /* Neutral Surface Palette */
-  --bg-main: #ffffff;
-  --bg-subtle: #f8fafc;
-  --text-main: #3f3f46;
-  --text-muted: #52525b;
-  --text-light: #a1a1aa;
-  --slate-dark: #3f3f46;
-  --slate-100: #f4f4f5;
-  
-  --border-glass: rgba(255, 255, 255, 0.3);
-  --border-light: rgba(82, 82, 91, 0.12);
-  
-  /* Shadows & Glassmorphism */
-  --shadow-premium: 0 20px 25px -5px rgba(58, 131, 247, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
-  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
-  --glass-bg: rgba(255, 255, 255, 0.85);
-  --glass-dark-bg: rgba(24, 24, 27, 0.85);
-  
-  /* Typography */
-  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  
-  /* Transitions */
-  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-fast: all 0.2s ease;
-
-  /* Aliases unified in single root */
-  --primary-blue: var(--primary-accent);
-  --primary-blue-light: var(--primary-accent-light);
-  --secondary-orange: var(--secondary-accent);
-  --secondary-orange-light: var(--secondary-accent-light);
-  --tertiary-gray: var(--tertiary-accent);
-  --tertiary1-green: var(--tertiary-accent);
-  --tertiary1-green-light: var(--tertiary-accent-light);
+  --font-main: var(--font-sans);
+  --font-body: var(--font-sans);
 }

@@ -1,420 +1,51 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700&display=swap');
 @import './styles/variables.css';
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-/* =====================================================
-   SCROLL REVEAL ANIMATIONS
-   ===================================================== */
-.scroll-reveal-item {
-  opacity: 0;
-  will-change: opacity, transform;
-  transition-property: opacity, transform;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-fade-up {
-  transform: translateY(30px);
-}
-
-.reveal-fade-down {
-  transform: translateY(-30px);
-}
-
-.reveal-fade-left {
-  transform: translateX(-35px);
-}
-
-.reveal-fade-right {
-  transform: translateX(35px);
-}
-
-.reveal-zoom-in {
-  transform: scale(0.93) translateY(18px);
-}
-
-.reveal-fade {
-  transform: none;
-}
-
-.scroll-reveal-item.is-revealed {
-  opacity: 1;
-  transform: translate(0, 0) scale(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-reveal-item {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-main);
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  line-height: 1.6;
-}
-
-p {
-  font-family: var(--font-body);
-}
-
-/* Redefined Headings - Professional & Clean */
-h1 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text-main);
-  line-height: 1.1;
-}
-
-h2 {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
-}
-
-h3 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-h4, h5, h6 {
-  color: var(--text-main);
-  font-weight: 600;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-  transition: var(--transition-smooth);
-}
-
-/* Custom Scrollbar - Minimal & Modern */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-subtle);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--slate-100);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-light);
-}
-
-/* Universal Layout Components */
-.section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1rem;
-  background: var(--primary-accent-light);
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--primary-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 1.5rem;
-}
-
-/* Selection Color */
-::selection {
-  background: var(--primary-accent-light);
-  color: var(--primary-accent);
-}
-
-/* Modern Utilities */
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-glass);
-}
-
-.premium-card {
-  background: white;
-  border-radius: 24px;
-  border: 1px solid var(--slate-100);
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition-smooth);
-}
-
-.premium-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-premium);
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
-}
-
-/* ── Unified Editorial Masthead (Used across Projects, Gallery, About, Contact) ── */
-.portfolio-continuous-flow {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.portfolio-section {
-  position: relative;
-  width: 100%;
-}
-
-.editorial-page {
-  background: #ffffff;
-  padding: 4.5rem 0 5rem;
-}
-
-.portfolio-section#skills .skills-clean-page {
-  padding: 0;
-}
-
-/* Section backgrounds — About uses its own #f5f5f5 in About.css */
-.portfolio-section#skills .skills-clean-page { background: #f8fafc; }
-.portfolio-section#projects .editorial-page { background: #ffffff; }
-.portfolio-section#contact  .editorial-page { background: #f8fafc; }
-
-.editorial-masthead {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-  padding-bottom: 3.5rem;
-  flex-wrap: wrap;
-}
-
-.masthead-left { flex-shrink: 0; }
-.masthead-name {
-  font-size: clamp(2rem, 4.5vw, 3.0rem);
-  font-weight: 700;
-  line-height: 1.0;
-  letter-spacing: -0.03em;
-  color: #18181b;
-  margin: 0;
-}
-.masthead-name span { color: var(--primary-accent); }
-
-.masthead-divider {
-  width: 2px;
-  height: 90px;
-  background: var(--primary-accent);
-  border-radius: 99px;
-  flex-shrink: 0;
-}
-
-.masthead-roles {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-.masthead-roles p {
-  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
-  font-weight: 700;
-  color: var(--text-muted);
-  margin: 0;
-  letter-spacing: 0.01em;
-}
-.masthead-roles p:first-child {
-  color: var(--primary-accent);
-  font-size: clamp(1rem, 2vw, 1.3rem);
-}
-
-.masthead-ctas {
-  margin-left: auto;
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-/* Masthead Text Styles */
-.masthead-main-text {
-  max-width: 600px;
-}
-
-.masthead-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--primary-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.2rem;
-  margin-bottom: 0.8rem;
-  display: block;
-}
-
-.masthead-title, .masthead-heading {
-  font-family: var(--font-main);
-  font-size: clamp(1.8rem, 3.8vw, 2.4rem);
-  font-weight: 700;
-  color: #3f3f46;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  margin-bottom: 1rem;
-}
-
-.masthead-title span, .masthead-heading span {
-  color: var(--primary-accent);
-}
-
-.masthead-sub {
+  font-family: var(--font-sans);
   font-size: 1rem;
-  color: var(--text-muted);
   line-height: 1.65;
-  margin: 0;
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* ── About Specific Header Layout ── */
-.masthead-main-text-about {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 
-.masthead-roles-row {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  flex-wrap: wrap;
+/* ── Scroll reveal ── */
+.scroll-reveal-item {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.role-tag {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #3f3f46; /* Matching softened editorial grey */
-  letter-spacing: 0.01em;
-}
-
-
-.role-dash {
-  color: #e4e4e7;
-  font-weight: 300;
-  font-size: 1.2rem;
-}
-
-.editorial-rule {
-  height: 1px;
-  background: linear-gradient(to right, var(--border-light) 0%, transparent 100%);
-  border-radius: 99px;
-  margin-bottom: 3rem;
-}
-
-/* Editorial Buttons */
-.editorial-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.8rem 1.8rem;
-  background: var(--primary-accent-gradient);
-  color: white;
-  font-weight: 700;
-  border-radius: 50px;
-  font-size: 0.92rem;
-  text-decoration: none !important;
-  transition: var(--transition-smooth);
-  box-shadow: 0 6px 20px rgba(58, 131, 247, 0.25);
-}
-.editorial-btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(58, 131, 247, 0.35);
-  color: white;
-  text-decoration: none !important;
-}
-
-.editorial-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.8rem 1.8rem;
-  background: transparent;
-  border: 2px solid rgba(82, 82, 91, 0.2);
-  color: var(--tertiary-accent);
-  font-weight: 700;
-  border-radius: 50px;
-  font-size: 0.92rem;
-  text-decoration: none !important;
-  transition: var(--transition-smooth);
-}
-.editorial-btn-secondary:hover {
-  background: var(--bg-subtle);
-  color: var(--primary-accent);
-  border-color: var(--primary-accent);
-  transform: translateY(-3px);
-  text-decoration: none !important;
-}
-
-.editorial-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.8rem;
-  background: var(--primary-accent-light);
-  border: 2px solid transparent;
-  color: var(--primary-accent);
-  font-weight: 700;
-  font-size: 0.92rem;
-  border-radius: 50px;
-  text-decoration: none !important;
-  transition: var(--transition-smooth);
-}
-.editorial-btn-ghost:hover {
-  background: white;
-  border-color: var(--primary-accent);
-  transform: translateY(-3px);
-  text-decoration: none !important;
-}
-
-/* =====================================================
-   SECTION HEADING ACCENT — short orange bar that grows in
-   ===================================================== */
-.section-accent::after {
-  content: "";
-  display: block;
-  width: 52px;
-  height: 4px;
-  margin: 0.9rem auto 0;
-  border-radius: 4px;
-  background: var(--secondary);
-  transform: scaleX(0);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
-}
-
-.section-accent--left::after {
-  margin-left: 0;
-  transform-origin: left;
-}
-
-.is-revealed .section-accent::after {
-  transform: scaleX(1);
-}
+.reveal-fade-up { transform: translateY(24px); }
+.reveal-fade-down { transform: translateY(-24px); }
+.reveal-fade-left { transform: translateX(-28px); }
+.reveal-fade-right { transform: translateX(28px); }
+.reveal-zoom-in { transform: scale(0.96) translateY(12px); }
+.reveal-fade { transform: none; }
+.scroll-reveal-item.is-revealed { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .section-accent::after {
-    transform: none;
-    transition: none;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
+  .scroll-reveal-item { opacity: 1 !important; transform: none !important; }
 }
+html.a11y-no-motion .scroll-reveal-item { opacity: 1 !important; transform: none !important; }
