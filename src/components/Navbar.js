@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import { nav, site } from "../content";
+import { Menu, X, ArrowUpRight, Github } from "lucide-react";
+import { nav, site, socials } from "../content";
 import { goTo, SECTION_IDS } from "../utils/scroll";
 
-// Which nav item a section belongs to (the teaching section counts as Experience)
-const NAV_FOR = { home: null, work: "work", skills: "skills", about: "about", experience: "experience", impact: "experience", contact: "contact" };
+// Which nav item a section belongs to
+const github = socials.find((s) => s.id === "github" && s.url);
+
+const NAV_FOR = { home: null, work: "work", skills: "skills", about: "about", contact: "contact" };
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -84,6 +86,12 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
+          {github && (
+            <a href={github.url} className="nav-github" target="_blank" rel="noopener noreferrer" onClick={close}>
+              <Github size={20} strokeWidth={1.8} aria-hidden="true" />
+              <span className="nav-github-text">GitHub</span>
+            </a>
+          )}
           <a href={site.resume} className="btn btn--primary btn--sm nav-resume" target="_blank" rel="noopener noreferrer" onClick={close}>
             Resume <ArrowUpRight size={16} aria-hidden="true" />
           </a>

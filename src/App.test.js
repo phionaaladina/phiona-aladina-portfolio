@@ -16,7 +16,7 @@ beforeAll(() => {
 test("renders every section on one page", () => {
   render(<App />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Full Stack Developer/i);
-  ["home", "work", "skills", "about", "experience", "impact", "contact"].forEach((id) => {
+  ["home", "work", "skills", "about", "contact"].forEach((id) => {
     expect(document.getElementById(id)).toBeInTheDocument();
   });
 });
@@ -24,7 +24,7 @@ test("renders every section on one page", () => {
 test("navigation links point to in-page sections", () => {
   render(<App />);
   const nav = screen.getByRole("navigation", { name: "Main" });
-  [["work", "Projects"], ["skills", "Skills"], ["about", "About"], ["experience", "Experience"], ["contact", "Contact"]].forEach(([id, label]) => {
+  [["work", "Projects"], ["skills", "Skills"], ["about", "About"], ["contact", "Contact"]].forEach(([id, label]) => {
     expect(nav.querySelector(`a[href="#${id}"]`)).toHaveTextContent(label);
   });
 });

@@ -12,16 +12,14 @@ import AccessibilityWidget from "./components/AccessibilityWidget";
 
 import Hero from "./sections/Hero";
 import About from "./sections/About";
-import Experience from "./sections/Experience";
 import Work from "./sections/Work";
 import Skills from "./sections/Skills";
-import Impact from "./sections/Impact";
 import Contact from "./sections/Contact";
 
 import { scrollToId, SECTION_IDS } from "./utils/scroll";
 
 // Old multi-page URLs (/about, /projects …) now land on the matching section
-const LEGACY_PATHS = { projects: "work", services: "skills", "learner-stories": "impact" };
+const LEGACY_PATHS = { projects: "work", services: "skills" };
 
 function App() {
   useEffect(() => {
@@ -46,8 +44,6 @@ function App() {
         <About />
         <Work />
         <Skills />
-        <Experience />
-        <Impact />
         <Contact />
       </main>
       <Footer />

@@ -1,4 +1,4 @@
-export const SECTION_IDS = ["home", "about", "work", "skills", "experience", "impact", "contact"];
+export const SECTION_IDS = ["home", "about", "work", "skills", "contact"];
 
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ||

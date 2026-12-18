@@ -1,11 +1,11 @@
 import React from "react";
-import { ClipboardList, Code2, FlaskConical, PenTool, Rocket, ShieldCheck } from "lucide-react";
-import { security, stack, workflow } from "../content";
+import { ClipboardList, Code2, FlaskConical, GitBranch, PenTool, Rocket, ShieldCheck } from "lucide-react";
+import { stack, workflow } from "../content";
 import { Section, SectionHead } from "../components/Section";
 import ScrollReveal from "../components/ScrollReveal";
 import TechLogo from "../components/TechLogo";
 
-const STEP_ICONS = { Plan: ClipboardList, Design: PenTool, Build: Code2, Secure: ShieldCheck, Test: FlaskConical, Launch: Rocket };
+const STEP_ICONS = { Plan: ClipboardList, Design: PenTool, Build: Code2, Git: GitBranch, Secure: ShieldCheck, Test: FlaskConical, Launch: Rocket };
 
 const Skills = () => (
   <Section id="skills" className="skills" labelledBy="skills-title">
@@ -30,12 +30,6 @@ const Skills = () => (
       })}
     </ScrollReveal>
 
-    <ScrollReveal once className="secure">
-      <h3 className="secure-title"><ShieldCheck size={26} strokeWidth={1.8} aria-hidden="true" />Security I build in</h3>
-      <ul className="secure-list">
-        {security.map((s) => <li key={s}>{s}</li>)}
-      </ul>
-    </ScrollReveal>
   </Section>
 );
 

@@ -1,7 +1,9 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
-import { about, coreTech, hero } from "../content";
+import { ArrowRight, Github } from "lucide-react";
+import { coreTech, hero, socials } from "../content";
 import { goTo } from "../utils/scroll";
+
+const github = socials.find((s) => s.id === "github" && s.url);
 
 const Hero = () => (
   <section id="home" className="hero" aria-labelledby="hero-title">
@@ -15,7 +17,11 @@ const Hero = () => (
           <a href="#work" className="btn btn--orange" onClick={goTo("work")}>
             View projects <ArrowRight size={18} aria-hidden="true" />
           </a>
-          <a href="#contact" className="btn btn--ghost" onClick={goTo("contact")}>Contact me</a>
+          {github && (
+            <a href={github.url} className="btn btn--outline" target="_blank" rel="noopener noreferrer">
+              <Github size={18} aria-hidden="true" /> GitHub<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          )}
         </div>
         <ul className="hero-tech" aria-label="Core technologies">
           {coreTech.map((t) => <li key={t}>{t}</li>)}
@@ -23,11 +29,6 @@ const Hero = () => (
       </div>
       <div className="hero-visual">
         <img className="hero-photo" src={hero.portrait} alt={hero.portraitAlt} width="1100" height="960" fetchPriority="high" />
-        <ul className="hero-facts" aria-label="In numbers">
-          {about.facts.map((f) => (
-            <li className="float-card" key={f.label}><strong>{f.value}</strong><span>{f.label}</span></li>
-          ))}
-        </ul>
       </div>
     </div>
   </section>

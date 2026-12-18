@@ -12,10 +12,10 @@ const img = (file) => `${process.env.PUBLIC_URL}/img/${file}`;
 export const site = {
   name: "Phiona Aladina",
   brand: "Aladina",
-  title: "Full Stack Developer & Tech Educator",
+  title: "Full Stack Developer",
   theme: "Tech. Life. Growth.",
   signature: "Where we begin need not determine where we end up.",
-  resume: `${process.env.PUBLIC_URL}/aladina_resume.pdf`,
+  resume: `${process.env.PUBLIC_URL}/Fiona_Aladina_Alitiru_ResumeDev.pdf`,
   email: "phionaaladina@gmail.com",
   phone: "+256 773 874 765",
   phoneHref: "tel:+256773874765",
@@ -34,7 +34,6 @@ export const nav = [
   { id: "about", label: "About" },
   { id: "work", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -48,16 +47,12 @@ export const coreTech = ["React", "Next.js", "TypeScript", "Django", "Laravel", 
 
 export const about = {
   photo: { src: img("build.jpg"), alt: "Phiona Aladina smiling while working on a laptop at a desk" },
-  photoSmall: { src: img("gallery-class.jpg"), alt: "Phiona Aladina teaching a class at a projected screen" },
+  photoSmall: { src: img("gallery-support.jpg"), alt: "Phiona Aladina working at a computer in a lab" },
   text: [
     "I'm a full stack developer in Kampala, Uganda. I build websites, online stores and the admin dashboards that run them.",
     "I work with React and Next.js on the front end, and Django and Laravel on the back end. I take projects from first idea to live site.",
   ],
-  // Shown as cards on the hero photo. Keep these true: count the projects below
-  facts: [
-    { value: "5", label: "Live projects" },
-    { value: "4", label: "Admin dashboards" },
-  ],
+  education: { course: "Diploma in Computer Science", school: "Women's Institute of Technology and Innovation", when: "2024 – 2026" },
 };
 
 // Personal story. Not on the page now; add <Journey /> in App.js to bring it back.
@@ -92,29 +87,17 @@ export const stack = [
 ];
 
 /* HOW I WORK: the software development life cycle, in short */
-export const workflow = ["Plan", "Design", "Build", "Secure", "Test", "Launch"];
-
-/* SECURITY: every item here is used in at least one project below */
-export const security = [
-  "Secure logins (JWT)",
-  "Email sign-in codes",
-  "Roles and permissions",
-  "Form spam limits",
-  "Activity logs",
-  "Account lockout",
-];
+export const workflow = ["Plan", "Design", "Build", "Git", "Secure", "Test", "Launch"];
 
 /*
  * PROJECTS
- * Shown in this order, one wide banner each.
- * color      — banner colour; keep it dark enough for white text.
+ * Shown in this order, one row each.
  * highlights — 2 or 3 short features you built.
  * github     — only for public repositories; null hides the button.
  */
 export const projects = [
   {
     id: "aventra",
-    color: "#0E6F78",
     name: "Aventra International Agency",
     category: "Website + admin dashboard (CMS)",
     image: img("project-aventra.jpg"),
@@ -126,7 +109,6 @@ export const projects = [
   },
   {
     id: "unihub",
-    color: "#26377F",
     name: "UniHub Solutions Uganda",
     category: "Website + admin dashboard (CMS)",
     image: img("project-unihub.jpg"),
@@ -138,7 +120,6 @@ export const projects = [
   },
   {
     id: "mamagym",
-    color: "#9A3D62",
     name: "MamaGym Wear 256",
     category: "E-commerce + admin dashboard",
     image: img("project-mamagym.jpg"),
@@ -150,7 +131,6 @@ export const projects = [
   },
   {
     id: "miya",
-    color: "#5A4BA8",
     name: "MIYA Initiative",
     category: "Front end",
     image: img("project-miya.jpg"),
@@ -162,7 +142,6 @@ export const projects = [
   },
   {
     id: "dunamis",
-    color: "#B4500F",
     name: "Dunamis Fellowship",
     category: "Website + admin dashboard (CMS)",
     image: img("project-dunamis.jpg"),
@@ -172,28 +151,6 @@ export const projects = [
     live: "https://dunamisfa.org/",
     github: null,
   },
-];
-
-/* EXPERIENCE: keep in step with your CV */
-export const experiencePhotos = {
-  main: { src: img("gallery-graduation.jpg"), alt: "A large group of women in orange sashes celebrating at a Women in Technology Uganda graduation" },
-  small: { src: img("gallery-support.jpg"), alt: "Phiona Aladina helping a learner at a computer in a lab" },
-};
-
-export const experience = [
-  { when: "2025 – Now", title: "Project Instructor & Mentor", where: "Women in Technology Uganda" },
-  { when: "2020 – 2024", title: "Programs Assistant", where: "Women in Technology Uganda" },
-  { when: "2023 – 2024", title: "Lead Tech Trainer", where: "Izere Academy" },
-  { when: "2024 – 2026", title: "Diploma in Computer Science", where: "Women's Institute of Technology and Innovation" },
-];
-
-/*
- * IMPACT STATISTICS
- * Only publish figures you can back up from your records.
- */
-export const stats = [
-  { value: 800, suffix: "+", label: "Learners trained" },
-  { value: 6, suffix: "+", label: "Years teaching tech" },
 ];
 
 // The first 5 photos form the photo grid; the rest open in the viewer.

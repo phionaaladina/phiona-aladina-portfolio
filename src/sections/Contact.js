@@ -6,7 +6,7 @@ import ScrollReveal from "../components/ScrollReveal";
 import SocialIcon from "../components/SocialIcon";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const TOPICS = ["Job opportunity", "Software project", "Training partnership", "Speaking or talk", "Collaboration", "Something else"];
+const TOPICS = ["Job opportunity", "Freelance project", "Collaboration", "Something else"];
 const EMPTY = { name: "", email: "", topic: "", message: "" };
 
 const validate = (v) => {
@@ -129,7 +129,7 @@ const Contact = () => (
           id="contact-title"
           label="Contact"
           title={"Let's work together"}
-          intro="Developer roles, projects, training or talks."
+          intro="Open to full stack developer roles and freelance projects."
         />
         <ScrollReveal once>
           <ul className="contact-details">
